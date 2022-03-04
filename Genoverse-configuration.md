@@ -30,7 +30,7 @@ If `undefined`, a `<div>` element will be appended to `document.body`.
 > A string or number defining the initial end position
 
 #### assembly (default `undefined`)
-> A string defining the assembly, which can be used by [track URL templates](/docs/tracks/configuration.md#url-default-undefined)
+> A string defining the assembly, which can be used by [track URL templates](./Track-configuration#url-default-undefined)
 
 #### genome (default `undefined`)
 > The genome to be used. Can be:
@@ -76,7 +76,7 @@ If `undefined`, a `<div>` element will be appended to `document.body`.
 > ```
 > The strings in this array correspond to the namespace of each plugin, which are the same as their file names.
 >
-> Some plugins are configurable (see [the plugins documentation](/docs/plugins.md) for more details), e.g.
+> Some plugins are configurable (see [the plugins documentation](./Plugins) for more details), e.g.
 > ```js
 > [ 'controlPanel', [ 'karyotype', { showAssembly: true }] ]
 > ```
