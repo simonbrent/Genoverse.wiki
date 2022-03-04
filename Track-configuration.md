@@ -78,8 +78,8 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 > An object of query parameters to be added to each request for data, for example:
 > ```js
 > {
->   url: 'http://my.website.com/data?chr=__CHR__&start=__START__&end=__END__',
->   urlParams: { foo: 'bar' },
+>   url       : 'http://my.website.com/data?chr=__CHR__&start=__START__&end=__END__',
+>   urlParams : { foo: 'bar' },
 > }
 > ```
 > will result in a URL like `http://my.website.com/data?chr=1&start=1&end=10000&foo=bar`
