@@ -11,17 +11,17 @@ The following functions are called during track creation and do not have before/
 > Sets initial properties of the track instance
 
 #### track.setDefaultConfig()
-> If [`track.defaultConfig`](/docs/tracks/configuration.md#defaultconfig-default-undefined) is defined, uses it to set the current config, and add the correct settings to the track
+> If [`track.defaultConfig`](./Track-configuration#defaultconfig-default-undefined) is defined, uses it to set the current config, and add the correct settings to the track
 
 #### track.setEvents()
-> Can be used to add events to the instance of Genoverse with [`genoverse.on`](/docs/api.md#genoverseonevents--ontracks--callback) if required by a particular type of track.
+> Can be used to add events to the instance of Genoverse with [`genoverse.on`](./API#genoverseonevents--ontracks--callback) if required by a particular type of track.
 >
 > By default does nothing - must be implemented.
 
-## [MVC interactions](/docs/tracks.md#multiple-models-and-views)
+## [MVC interactions](./Tracks#multiple-models-and-views)
 
 #### track.setLengthMap()
-> Finds [numerical keys](/docs/tracks.md#multiple-models-and-views) in the track definition, and uses them to create a `track.lengthMap` array containing `Genoverse.Track.Model` and `Genoverse.Track.View` instances as required.
+> Finds [numerical keys](./Tracks#multiple-models-and-views) in the track definition, and uses them to create a `track.lengthMap` array containing `Genoverse.Track.Model` and `Genoverse.Track.View` instances as required.
 >
 > `track.lengthMap` is in the form
 >
@@ -61,13 +61,13 @@ The following functions are called during track creation and do not have before/
 #### track.getSettingsForLength()
 > Returns the value of [`track.lengthMap`](#tracksetlengthmap) with the lowest first element value which is less that the current size of the browser region
 
-## [User configuration](/docs/tracks.md#allowing-a-user-to-change-a-tracks-configuration)
+## [User configuration](./Tracks#allowing-a-user-to-change-a-tracks-configuration)
 
 #### track.setConfig()
-> See the [api documentation](/docs/api.md#tracksetconfigtype-name)
+> See the [api documentation](./API#tracksetconfigtype-name)
 
 #### track.getConfig(type)
-> Returns the name of the current [`track.configSetting`](/docs/tracks/configuration.md#configsettings-default-undefined) in use for the given `type` of config
+> Returns the name of the current [`track.configSetting`](./Track-configuration#configsettings-default-undefined) in use for the given `type` of config
 >
 > Argument | Type | Description
 > --- | --- | ---
@@ -76,16 +76,16 @@ The following functions are called during track creation and do not have before/
 ## Enabling and disabling
 
 #### track.enable()
-> See the [api documentation](/docs/api.md#trackenable)
+> See the [api documentation](./API#trackenable)
 
 #### track.disable()
-> See the [api documentation](/docs/api.md#trackdisable)
+> See the [api documentation](./API#trackdisable)
 
 #### track.reset()
-> See the [api documentation](/docs/api.md#trackreset)
+> See the [api documentation](./API#trackreset)
 
 #### track.remove()
-> See the [api documentation](/docs/api.md#trackremove)
+> See the [api documentation](./API#trackremove)
 
 ## Misc
 
@@ -98,13 +98,13 @@ The following functions are called during track creation and do not have before/
 > forceShow | Boolean or `undefined` | If `true`, `height` will be used even if the track would normally be hidden
 
 #### track.resetHeight()
-> See the [api documentation](/docs/api.md#trackresetheight)
+> See the [api documentation](./API#trackresetheight)
 
 #### track.addLegend()
-> Creates a `Genoverse.Track.Legend` instance for the track, based on [`track.legend`](/docs/tracks/configuration.md#legend-default-false), adding it to the browser.
+> Creates a `Genoverse.Track.Legend` instance for the track, based on [`track.legend`](./Track-configuration#legend-default-false), adding it to the browser.
 
 #### track.updateName(name [, configName ])
-> See the [api documentation](/docs/api.md#trackupdatenamename)
+> See the [api documentation](./API#trackupdatenamename)
 
 #### track.prop(key [, value])
-> See the [api documentation](/docs/api.md#trackpropkey--value-)
+> See the [api documentation](./API#trackpropkey--value-)
