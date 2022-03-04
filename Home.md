@@ -6,7 +6,7 @@ Data is visualized in the browser, meaning Genoverse can be installed on any web
 
 Genoverse works with a variety of formats, such as JSON, BED, BAM, VCF, GFF, delimited text files, or XML, and can be customized to parse and display any data source as required.
 
-Genoverse works using a system of [**tracks**](./Tracks) - essentially horizontal sections of the genome browser which display [**features**](./Features) - genes, variants, etc. with defined genomic start and end points. Each track has its own data set stored in a **model**, a method for displaying that data, stored in a **view**, and a **controller** to manage the creation of DOM elements, and user interactions with them.
+Genoverse works using a system of [**tracks**](./Tracks) - essentially horizontal sections of the genome browser which display **features** - genes, variants, etc. with defined genomic start and end points. Each track has its own data set stored in a **model**, a method for displaying that data, stored in a **view**, and a **controller** to manage the creation of DOM elements, and user interactions with them.
 
 Tracks can have multiple models and views, which allows for switching between displays at different zoom levels. An example of this would be a track where you show genes when looking at a large region of a chromosome, and then switch to showing transcripts as the user zooms in.
 
@@ -14,25 +14,25 @@ In addition to this, Genoverse has a set of [plugins](./Plugins), which allow ad
 
 ## Installation
 
-Download the latest version from GitHub
+Install from npm
 ```sh
-git clone git@github.com:wtsi-web/Genoverse.git
+yarn add genoverse
 ```
 
 Install dependencies
 ```sh
-cd /path/to/Genoverse && yarn install
+cd /path/to/genoverse && yarn install
 ```
 ### Basic embedding
 
 Build the distribution
 ```sh
-cd /path/to/Genoverse && yarn build
+cd /path/to/genoverse && yarn build
 ```
 
 Embed Genoverse using
 ```html
-<script src="/path/to/Genoverse/dist/genoverse.js"></script>
+<script src="/path/to/genoverse/dist/genoverse.js"></script>
 ```
 
 Add a script tag or JavaScript file which initializes Genoverse, e.g.
@@ -65,13 +65,13 @@ which does not transpile to ES5-compatible code or include polyfills, and thus w
 
 Additionally, you can set the [webpack `output.publicPath`](https://webpack.js.org/configuration/output/#outputpublicpath) with
 ```
-yarn build --env public-path=/public/path/to/Genoverse
+yarn build --env public-path=/public/path/to/genoverse
 ```
-This is necessary if `/path/to/Genoverse/dist` is not your webserver's root directory for static files.
+This is necessary if `/path/to/genoverse/dist` is not your webserver's root directory for static files.
 
 This option can be combined with `--env no-polyfills` or `--env modern`, e.g.
 ```
-yarn build --env modern --env public-path=/public/path/to/Genoverse
+yarn build --env modern --env public-path=/public/path/to/genoverse
 ```
 
 ### Importing into other webpack-bundled code
@@ -89,7 +89,7 @@ const Genoverse = await import('genoverse').then(module => module.default);
 
 ### Using `Genoverse.configure()`
 
-The Genoverse class provides a `configure` function which allows you to change what code will be imported. This function is run automatically when an instance of Genoverse is constructed, but can also be called manually - only the first execution will have any effect.
+The Genoverse class provides a `configure` function which allows you to change what code will be imported. This function is run automatically when an instance of Genoverse is constructed, but can also be called manually - only the first execution will have any affect.
 
 The default arguments are as follows:
 ```js
@@ -186,4 +186,4 @@ new Genoverse({
 });
 ```
 
-See [index.html](https://github.com/wtsi-web/Genoverse/blob/master/index.html) for example configuration, or the rest of this wiki for more details.
+See [index.html](https://github.com/wtsi-web/Genoverse/blob/master/index.html) for example configuration, or the [documentation](./Genoverse-configuration) for more details about configuration properties.
