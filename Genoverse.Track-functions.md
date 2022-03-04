@@ -104,7 +104,7 @@ The following functions are called during track creation and do not have before/
 > Creates a `Genoverse.Track.Legend` instance for the track, based on [`track.legend`](./Track-configuration#legend-default-false), adding it to the browser.
 
 #### track.updateName(name [, configName ])
-> See the [api documentation](./API#trackupdatenamename)
+> See the [api documentation](./API#trackupdatenamename--configname-)
 
 #### track.prop(key [, value])
 > See the [api documentation](./API#trackpropkey--value-)
