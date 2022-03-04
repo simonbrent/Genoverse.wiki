@@ -2,6 +2,7 @@
 - [Genoverse configuration](./Genoverse-configuration)
 - [Tracks](./Tracks)
   - [Track configuration](./Track-configuration)
+  - [Features](./Features)
   - [Track library](./Track-library)
 - [Plugins](./Plugins)
 - Functions
