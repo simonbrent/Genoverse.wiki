@@ -62,8 +62,8 @@ A feature is represented by a JavaScript object with the following properties:
 #### y
 > Can be used to fix the vertical position of a feature within a track. 
 > - `0` means the feature will be drawn at the top of the track's image.
-> - `1` means the feature will be drawn at `feature.height`(#height) + [`track.featureMargin.bottom`](./Track-configuration#featuremargin-default--top-3-right-1-bottom-1-left-0-) away from the top of the track's image.
-> - `2` means the feature will be drawn at 2 * (`feature.height`(#height) + [`track.featureMargin.bottom`](./Track-configuration#featuremargin-default--top-3-right-1-bottom-1-left-0-))away from the top of the track's image, etc.
+> - `1` means the feature will be drawn at [`feature.height`](#height) + [`track.featureMargin.bottom`](./Track-configuration#featuremargin-default--top-3-right-1-bottom-1-left-0-) away from the top of the track's image.
+> - `2` means the feature will be drawn at 2 * ([`feature.height`](#height) + [`track.featureMargin.bottom`](./Track-configuration#featuremargin-default--top-3-right-1-bottom-1-left-0-))away from the top of the track's image, etc.
 >
 > If this property is used, it is recommended that [`track.bump`](./Track-configuration#bump-default-false) is set to `false`, that every feature for the track has a `y` property, and that every feature for the track is the same height. If any of these things is not true, it is highly likely that the features will be drawn poorly, e.g. overlapping each other or with big unnecessary vertical gaps.
 
