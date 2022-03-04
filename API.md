@@ -65,14 +65,14 @@ The following are methods that can be called on an instance of `Genoverse` or `G
 > width | Integer | The width to resize to, in pixel
 
 #### genoverse.setDragAction(action)
-> Sets [`genoverse.dragAction`](/docs/configuration.md#dragaction-default-scroll), determining whether a drag (mousedown, mousemove, mouseup) results in the browser region moving, a region being selected, or nothing
+> Sets [`genoverse.dragAction`](./Genoverse-configuration#dragaction-default-scroll), determining whether a drag (mousedown, mousemove, mouseup) results in the browser region moving, a region being selected, or nothing
 >
 > Argument | Type | Description
 > --- | --- | ---
 > action | `"select"`, `"scroll"`, or `"off"` | The value which `genoverse.dragAction` will be set to
 
 #### genoverse.setWheelAction(action)
-> Sets [`genoverse.wheelAction`](/docs/configuration.md#wheelaction-default-off), determining whether a mousewheel scroll zooms the browser in and out, or does nothing
+> Sets [`genoverse.wheelAction`](./Genoverse-configuration#wheelaction-default-off), determining whether a mousewheel scroll zooms the browser in and out, or does nothing
 >
 > Argument | Type | Description
 > --- | --- | ---
@@ -130,7 +130,7 @@ The following are methods that can be called on an instance of `Genoverse` or `G
 > value | Anything | If defined, the value of the property will be set to this argument. If `null`, the property will be removed from its object.
 
 #### track.setConfig(type, name)
-> Set the track's [configuration](/docs/tracks/configuration.md#changing-track-settings) after initalization
+> Set the track's [configuration](./Track-configuration#changing-track-settings) after initalization
 >
 > Argument | Type | Description
 > --- | --- | ---
@@ -138,7 +138,7 @@ The following are methods that can be called on an instance of `Genoverse` or `G
 > name | String | One of the keys in `track.configSettings[type]`
 
 #### track.setConfig(config)
-> Set the track's [configuration](/docs/tracks/configuration.md#changing-track-settings) after initalization
+> Set the track's [configuration](./Track-configuration#changing-track-settings) after initalization
 >
 > Argument | Type | Description
 > --- | --- | ---
