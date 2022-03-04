@@ -65,6 +65,9 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 >
 > Note: Multiple levels of children (i.e. a child track with children) is not supported.
 
+#### stranded (default `undefined`)
+> If `true`, two tracks will be displayed instead of one, with features whose `strand` property is `1` appearing in one of the tracks, and those whose `strand` is `-1` appearing in the other.
+
 ## Fetching data
 
 #### url (default `undefined`)
