@@ -129,7 +129,7 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 ## Popup menus
 
 #### controller.populateMenu(feature)
-> Returns an object for use in [`genoverse.makeFeatureMenu`](./Genoverse-functions#genoversemakefeaturemenufeatures--event-track-), defining the contents of the feature's popup menu.
+> Returns an object for use in [`genoverse.makeFeatureMenu`](./Genoverse-functions#genoversemakefeaturemenufeature--event-track-), defining the contents of the feature's popup menu.
 >
 > For example, consider a variation feature where the popup needs to contain information about the location and alleles. `populateMenu` could return an object as follows:
 >
