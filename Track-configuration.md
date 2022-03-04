@@ -72,7 +72,7 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 > ```
 > http://my.website.com/__ASSEMBLY__/path/to/track/data?chr=__CHR__&start=__START__&end=__END__
 > ```
-> These placeholders will be replaces with [`genoverse.assembly`](./Genoverse-configuration#assembly-default-undefined), [`genoverse.chr`](./Genoverse-configuration#chr-default-undefined), and the start and end for the request respectively, before data is fetched from the server.
+> These placeholders will be replaces with [`genoverse.assembly`](./Genoverse-configuration#assembly-default-undefined), [`genoverse.chr`](./Genoverse-configuration#chr-default-1), and the start and end for the request respectively, before data is fetched from the server.
 
 #### urlParams (default `undefined`)
 > An object of query parameters to be added to each request for data, for example:
