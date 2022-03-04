@@ -1,3 +1,4 @@
+- [Getting started](./)
 - [Genoverse configuration](./Genoverse-configuration)
 - [Tracks](./Tracks)
   - [Track configuration](./Track-configuration)
