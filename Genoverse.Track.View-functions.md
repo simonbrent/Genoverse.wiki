@@ -6,7 +6,7 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 #### view.setScaleSettings(scale)
 > Creates a `featurePositions` RTree for the current chromosome and given `scale`.
 >
-> If [`labels = "separate"`](/docs/tracks/configuration.md#labels-default-true), a `labelPositions` RTree is also created.
+> If [`labels = "separate"`](./Track-configuration#labels-default-true), a `labelPositions` RTree is also created.
 > 
 > Argument | Type | Description
 > --- | --- | ---
@@ -33,7 +33,7 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 > params | Object | A set of properties required to create the image
 
 #### view.positionFeature(feature, params)
-> Modifies the feature's [`position`](#viewscalefeaturesfeatures-scale) property to contain the values needed to draw it on the image. Also inserts the feature into the [`featurePositions`](#viewsetscalesettingsscale) RTree, which is used to determine [when features are being clicked on by the user](/docs/functions/controller.md#controllergetclickedfeaturesx-y--target-), and for [bumping](#viewbumpfeaturebounds-feature-scale-tree).
+> Modifies the feature's [`position`](#viewscalefeaturesfeatures-scale) property to contain the values needed to draw it on the image. Also inserts the feature into the [`featurePositions`](#viewsetscalesettingsscale) RTree, which is used to determine [when features are being clicked on by the user](./Genoverse.Track.Controller-functions#controllergetclickedfeaturesx-y--target-), and for [bumping](#viewbumpfeaturebounds-feature-scale-tree).
 > 
 > Argument | Type | Description
 > --- | --- | ---
@@ -41,13 +41,13 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 > params | Object | A set of properties required to create the image
 
 #### view.bumpFeature(bounds, feature, scale, tree)
-> If [`bump`](/docs/tracks/configuration.md#bump-default-false) is set, features are moved vertically within the track so that the do not overlap horizontally. This is referred to as "bumping".
+> If [`bump`](./Track-configuration#bump-default-false) is set, features are moved vertically within the track so that the do not overlap horizontally. This is referred to as "bumping".
 >
 > The [`featurePositions`](#viewsetscalesettingsscale) RTree is searched for the given `bounds` to discover if it contains another feature in the position. If there is, the given `bounds`' y coordinate is updated such that it doesn't overlap with the found feature any more. 
 >
 > This process is done in a loop until searching the RTree for `bounds` no longer finds any features, at which point the given `feature`'s y coordinate is updated to the value of `bounds.y`. 
 >
-> The nature of this process means that it can be quite slow for feature-dense regions. A [`depth`](/docs/tracks/configuration.md#depth-default-undefined) cut-off can be specified to limit the maximum number of iterations, but any features which would need to exceed that limit will not be displayed on the image (they will have a `visible` property set to `false`).
+> The nature of this process means that it can be quite slow for feature-dense regions. A [`depth`](./Track-configuration#depth-default-undefined) cut-off can be specified to limit the maximum number of iterations, but any features which would need to exceed that limit will not be displayed on the image (they will have a `visible` property set to `false`).
 > 
 > Argument | Type | Description
 > --- | --- | ---
@@ -64,11 +64,11 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 > --- | --- | ---
 > features | Array | The features to be drawn
 > featureContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the features will be drawn
-> labelContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the features' labels will be drawn. Different from `featureContext` if [`labels = "separate"`](/docs/tracks/configuration.md#labels-default-true).
+> labelContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the features' labels will be drawn. Different from `featureContext` if [`labels = "separate"`](./Track-configuration#labels-default-true).
 > scale | Float | The scale for the image being drawn
 
 #### view.drawBackground(features, context, params)
-> Can be used like [`view.draw`](#viewdrawfeatures-featurecontext-labelcontext-scale) to draw a [background image](/docs/functions/controller.md#controllerrenderbackgroundfeatures-img--height-) for a track. 
+> Can be used like [`view.draw`](#viewdrawfeatures-featurecontext-labelcontext-scale) to draw a [background image](./Genoverse.Track.Controller-functions#controllerrenderbackgroundfeatures-img--height-) for a track. 
 >
 > By default does nothing - must be implemented.
 > 
@@ -81,7 +81,7 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 #### view.drawFeature(feature, featureContext, labelContext, scale)
 > Uses the [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) to draw a feature on the `featureContext` canvas.
 >
-> Calls [`view.drawLabel`](#viewdrawlabelfeature-context-scale) if the feature has a label and [`labels`](/docs/tracks/configuration.md#labels-default-true) are being displayed.
+> Calls [`view.drawLabel`](#viewdrawlabelfeature-context-scale) if the feature has a label and [`labels`](./Track-configuration#labels-default-true) are being displayed.
 >
 > Calls [`view.decorateFeatures`](#viewdecoratefeaturefeature-context-scale) if `feature.decorations` is present.
 > 
@@ -89,7 +89,7 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 > --- | --- | ---
 > feature | Object | The feature to be drawn
 > featureContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the feature will be drawn
-> labelContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the feature's label will be drawn. Different from `featureContext` if [`labels = "separate"`](/docs/tracks/configuration.md#labels-default-true).
+> labelContext | [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) | The rendering context for the canvas on which the feature's label will be drawn. Different from `featureContext` if [`labels = "separate"`](./Track-configuration#labels-default-true).
 > scale | Float | The scale for the image being drawn
 
 #### view.drawLabel(feature, labelContext, scale)
@@ -102,14 +102,14 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 > scale | Float | The scale for the image being drawn
 
 #### view.setFeatureColor(feature)
-> Sets `feature.color` to [`view.color`](/docs/tracks/configuration.md#color-default-000000). Called by [`view.drawFeature`](#viewdrawfeaturefeature-featurecontext-labelcontext-scale) for features which don't have a `color` property.
+> Sets `feature.color` to [`view.color`](./Track-configuration#color-default-000000). Called by [`view.drawFeature`](#viewdrawfeaturefeature-featurecontext-labelcontext-scale) for features which don't have a `color` property.
 > 
 > Argument | Type | Description
 > --- | --- | ---
 > feature | Object | The feature whose `color` will be set
 
 #### view.setLabelColor(feature)
-> Sets `feature.labelColor` to [`view.fontColor`](/docs/tracks/configuration.md#fontcolor-default-undefined), `feature.color`, or [`view.color`](/docs/tracks/configuration.md#color-default-000000). Called by  [`view.drawLabel`](#viewdrawlabelfeature-labelcontext-scale) for features which don't have a `labelColor` property.
+> Sets `feature.labelColor` to [`view.fontColor`](./Track-configuration#fontcolor-default-undefined), `feature.color`, or [`view.color`](./Track-configuration#color-default-000000). Called by  [`view.drawLabel`](#viewdrawlabelfeature-labelcontext-scale) for features which don't have a `labelColor` property.
 > 
 > Argument | Type | Description
 > --- | --- | ---
