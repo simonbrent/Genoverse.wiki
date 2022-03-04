@@ -25,10 +25,10 @@ The following are functions that exist in the `Genoverse.Track.Model` object. An
 > chr | String | The name of the chromosome to use in the URL
 > start | Integer | The start position to use in the URL
 > end | Integer | The end position to use in the URL
-> url | String or `undefined` | The URL to parse. Defaults to the [`url`](/docs/tracks/configuration.md#url-default-undefined) property
+> url | String or `undefined` | The URL to parse. Defaults to the [`url`](./Track-configurationurl-default-undefined) property
 
 #### model.getData(chr, start, end [, done ])
-> Makes [jQuery.ajax](http://api.jquery.com/jQuery.ajax/#jQuery-ajax-settings) request(s) to get data for the given genomic region (multiple requests may be made if [`dataRequestLimit`](/docs/tracks/configuration.md#datarequestlimit-default-undefined) is set.
+> Makes [jQuery.ajax](http://api.jquery.com/jQuery.ajax/#jQuery-ajax-settings) request(s) to get data for the given genomic region (multiple requests may be made if [`dataRequestLimit`](./Track-configurationdatarequestlimit-default-undefined) is set.
 >
 > Returns a [jQuery deferred object](http://api.jquery.com/category/deferred-object/) which is resolved when all of the jQuery.ajax requests are complete.
 > 
@@ -50,7 +50,7 @@ The following are functions that exist in the `Genoverse.Track.Model` object. An
 > end | Integer | The end of the region used in the request
 
 #### model.parseData(data, chr, start, end)
-> Converts the data provided into features that Genoverse can use. Calls [`model.insertFeature`](#modelinsertfeaturefeature) for each feature produced from the data. By default, `data` is expected to be an array of feature objects (the assumption is that the contents of the [`url`](/docs/tracks/configuration.md#url-default-undefined) is a JSON array). If that is not the case for a particular track, this function will need to be overwritten to handle the data structure being used.
+> Converts the data provided into features that Genoverse can use. Calls [`model.insertFeature`](#modelinsertfeaturefeature) for each feature produced from the data. By default, `data` is expected to be an array of feature objects (the assumption is that the contents of the [`url`](./Track-configurationurl-default-undefined) is a JSON array). If that is not the case for a particular track, this function will need to be overwritten to handle the data structure being used.
 > 
 > See [`model.receiveData`](#modelreceivedatadata-chr-start-end) for argument descriptions.
 
@@ -81,7 +81,7 @@ The following are functions that exist in the `Genoverse.Track.Model` object. An
 > end | Integer | The end of the region to check
 
 #### model.findFeatures(chr, start, end)
-> Returns an array of [sorted](#modelsortfeaturesfeatures) features stored in the `features` RTree for the given `chr`. If the track has any [`featureFilters`](/docs/tracks.md#allowing-a-user-to-change-a-tracks-configuration), the returned array will only contain those features which pass all of the filters.
+> Returns an array of [sorted](#modelsortfeaturesfeatures) features stored in the `features` RTree for the given `chr`. If the track has any [`featureFilters`](./Tracks#allowing-a-user-to-change-a-tracks-configuration), the returned array will only contain those features which pass all of the filters.
 > 
 > Argument | Type | Description
 > --- | --- | ---
@@ -99,7 +99,7 @@ The following are functions that exist in the `Genoverse.Track.Model` object. An
 > features | Array | An array of features to sort
 
 #### model.updateData(data)
-> If the track is using the [`data`](/docs/tracks/configuration.md#data-default-undefined) property, this function allows that data to be updated. The given `data` argument will completely overwrite the old value of the property, after which the track will be [`reset`](/docs/api.md#trackreset).
+> If the track is using the [`data`](./Track-configurationdata-default-undefined) property, this function allows that data to be updated. The given `data` argument will completely overwrite the old value of the property, after which the track will be [`reset`](./API#trackreset).
 
 #### model.abort()
 > Aborts all incomplete [jQuery.ajax](http://api.jquery.com/jQuery.ajax/#jQuery-ajax-settings) requests currently being made by the model instance
