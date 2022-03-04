@@ -28,7 +28,7 @@ Adds an ideogram of the chromosome being used by the genome browser, with a mark
 ##### showAssembly (default `undefined`)
 > If `true`, an attempt will be made to show the assembly in the chromosome label (e.g. "GRCh38: Chr 1").
 >
-> This will only be possible if either [`genoverse.assembly`](./Track-configuration#assembly-default-undefined) is set, or [`genoverse.genome`](./Track-configuration#genome-default-undefined) is a string.
+> This will only be possible if either [`genoverse.assembly`](./Genoverse-configuration#assembly-default-undefined) is set, or [`genoverse.genome`](./Genoverse-configuration#genome-default-undefined) is a string.
 
 ### trackControls
 Adds a toggleable pop-out menu on the right side of the track, containing buttons to view track information, remove the track, toggle the track between fixed height and auto resizing, and change track filters/configuration settings, if there are any.
