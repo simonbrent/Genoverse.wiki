@@ -104,7 +104,7 @@ In this case, features in the track are "bumped" - moved vertically within the t
 
 As well as multiple models and views, it is possible to add user controls to tracks, providing the [trackControls plugin](./Plugins#trackcontrols) is enabled. This plugin provides a pop-out menu on the right side of the track, containing a set of buttons for interacting with the track.
 
-It is possible to prepend additional controls to this menu by defining [`configSettings`](./Track-configuration#configsettings-default-undefined), [`defaultConfig`](./Track-configuration#defaultconfig-default-undefined), and [`controls`](./Track-configuration.md#controls-default-undefined), properties for a track.
+It is possible to prepend additional controls to this menu by defining [`configSettings`](./Track-configuration#configsettings-default-undefined), [`defaultConfig`](./Track-configuration#defaultconfig-default-undefined), and [`controls`](./Track-configuration#controls-default-undefined), properties for a track.
 
 ### An example
 
