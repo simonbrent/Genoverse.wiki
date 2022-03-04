@@ -81,9 +81,9 @@ The following are functions that exist in the `Genoverse.Track.View` object. Any
 #### view.drawFeature(feature, featureContext, labelContext, scale)
 > Uses the [Canvas 2D rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) to draw a feature on the `featureContext` canvas.
 >
-> Calls [`view.drawLabel`](#viewdrawlabelfeature-context-scale) if the feature has a label and [`labels`](./Track-configuration#labels-default-true) are being displayed.
+> Calls [`view.drawLabel`](#viewdrawlabelfeature-labelcontext-scale) if the feature has a label and [`labels`](./Track-configuration#labels-default-true) are being displayed.
 >
-> Calls [`view.decorateFeatures`](#viewdecoratefeaturefeature-context-scale) if `feature.decorations` is present.
+> Calls [`view.decorateFeatures`](#viewdecoratefeaturefeature-featurecontext-scale) if `feature.decorations` is present.
 > 
 > Argument | Type | Description
 > --- | --- | ---
