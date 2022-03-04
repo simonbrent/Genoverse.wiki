@@ -1,15 +1,15 @@
 Genoverse has a number of predefined tracks, which can be found in [src/js/Track/library](https://github.com/wtsi-web/Genoverse/tree/master/src/js/Track/library).
 
 # Chromosome
-A track displaying chromosome bands, predominantly for use in the [karyotype plugin](/docs/plugins.md#karyotype).
+A track displaying chromosome bands, predominantly for use in the [karyotype plugin](./Plugins#karyotype).
 
 # Gene
 A track showing genes obtained from the [Ensembl REST API](https://rest.ensembl.org/). When sufficiently zoomed in, genes are split into their transcripts.
 
 # HighlightRegion
-A track for highlighting regions of the genome, used by [`genoverse.addHighlight`](/docs/api.md#genoverseaddhighlighthighlight)
+A track for highlighting regions of the genome, used by [`genoverse.addHighlight`](./API#genoverseaddhighlighthighlight)
 # Legend
-A track to show a [legend](/docs/tracks/configuration.md#legend-default-false) for the features of another track or tracks.
+A track to show a [legend](./Track-configuration#legend-default-false) for the features of another track or tracks.
 
 The legend track displays a series of coloured boxes and associated labels, based on which features are currently visible for the legend's track(s).
 
