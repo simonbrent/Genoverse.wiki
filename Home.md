@@ -19,16 +19,7 @@ Install from npm
 yarn add genoverse
 ```
 
-Install dependencies
-```sh
-cd /path/to/genoverse && yarn install
-```
 ### Basic embedding
-
-Build the distribution
-```sh
-cd /path/to/genoverse && yarn build
-```
 
 Embed Genoverse using
 ```html
@@ -53,30 +44,34 @@ const genoverse = $(container).data('genoverse');
 
 By default, the Genoverse distribution in created with [Babel](https://babeljs.io/) and certain [polyfills](https://github.com/zloirock/core-js/blob/master/README.md), in order to support old web browsers like Internet Explorer 11.
 
-This can be disabled, either with
+If you want to create your own distribution bundle, see `devDependencies` in [package.json](https://github.com/wtsi-web/Genoverse/blob/master/package.json) for Webpack/Babel packages you need to install in order to be able to do so. 
+
+Once these dependencies are installed, distributions can be built with [webpack-cli](https://webpack.js.org/api/cli/).
+
+Polyfills can be disabled, either with
 ```sh
-yarn build --env no-polyfills
+yarn webpack --env no-polyfills
 ```
 which still uses Babel to create ES5-compatible code, but doesn't include the polyfills (useful if the page already includes polyfills), or with
 ```
-yarn build --env modern
+yarn webpack --env modern
 ```
 which does not transpile to ES5-compatible code or include polyfills, and thus will not work in old browsers at all.
 
 Additionally, you can set the [webpack `output.publicPath`](https://webpack.js.org/configuration/output/#outputpublicpath) with
 ```
-yarn build --env public-path=/public/path/to/genoverse
+yarn webpack --env public-path=/public/path/to/genoverse
 ```
 This is necessary if `/path/to/genoverse/dist` is not your webserver's root directory for static files.
 
 This option can be combined with `--env no-polyfills` or `--env modern`, e.g.
 ```
-yarn build --env modern --env public-path=/public/path/to/genoverse
+yarn webpack --env modern --env public-path=/public/path/to/genoverse
 ```
 
 ### Importing into other webpack-bundled code
 
-You can use webpack's [`import`](https://webpack.js.org/guides/ecma-script-modules/#importing) keyword to import Genoverse's source code into another application, without needing to build a distribution:
+You can use webpack's [`import`](https://webpack.js.org/guides/ecma-script-modules/#importing) keyword to import Genoverse's source code into another application, without needing to build a distribution (or installing any additional packages):
 
 ```js
 // static import
