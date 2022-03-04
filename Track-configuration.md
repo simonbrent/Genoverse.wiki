@@ -6,7 +6,7 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 > The name of the track, which appears in its label on the left of the genome browser
 
 #### category (default `undefined`)
-> The category of the track, which enables grouping in the [control panel](/docs/plugins.md#controlpanel) plugin's tracks menu
+> The category of the track, which enables grouping in the [control panel](./Plugins#controlpanel) plugin's tracks menu
 
 #### height (default `12`)
 > The initial height in pixels of the DOM element containing the track
@@ -23,14 +23,14 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 >
 > - `true` - identical to `resizable = "auto"`, above
 > - `false` - the track will not automatically resize
-> - `undefined` - the track will use [`genoverse.trackAutoHeight`](/docs/configuration.md#trackautoheight-default-false) to set `track.autoHeight`
+> - `undefined` - the track will use [`genoverse.trackAutoHeight`](./Genoverse-configuration#trackautoheight-default-false) to set `track.autoHeight`
 
 #### hideEmpty (default `undefined`)
 > If the track automatically resizes, determines whether should it be hidden when there are no features. Can be:
 >
 > - `true` - the track will be hidden if there are no features in view
 > - `false` - the track will be displayed if there are no features in view
-> - `undefined` - the track will use [`genoverse.hideEmptyTracks`](/docs/configuration.md#hideemptytracks-default-true) to set `track.hideEmpty`
+> - `undefined` - the track will use [`genoverse.hideEmptyTracks`](./Genoverse-configuration#hideemptytracks-default-true) to set `track.hideEmpty`
 
 #### invert (default `false`)
 > If `true`, features are drawn from bottom of the track image, up, rather than from the top, down. This can be used to draw, for example, histograms with rising bars. The inversion is actually achieved by performing a CSS transform on the track's image container DOM element, rather than by performing different logic when positioning the features for drawing.
@@ -48,7 +48,7 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 > If `true`, the track cannot be moved at all. Use for tracks which allways need to go at the top or bottom.
 
 #### legend (default `false`)
-> Determines whether a [legend](/docs/tracks/library#legend) will be added to the track, and what class that legend will use. Can be:
+> Determines whether a [legend](./Track-library#legend) will be added to the track, and what class that legend will use. Can be:
 >
 > - `false` - No legend
 > - `Genoverse.Track.Legend`,
@@ -72,7 +72,7 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 > ```
 > http://my.website.com/__ASSEMBLY__/path/to/track/data?chr=__CHR__&start=__START__&end=__END__
 > ```
-> These placeholders will be replaces with [`genoverse.assembly`](/docs/configuration.md#assembly-default-undefined), `genoverse.chr`, and the start and end for the request respectively, before data is fetched from the server.
+> These placeholders will be replaces with [`genoverse.assembly`](./Genoverse-configuration#assembly-default-undefined), `genoverse.chr`, and the start and end for the request respectively, before data is fetched from the server.
 
 #### urlParams (default `undefined`)
 > An object of query parameters to be added to each request for data, for example:
@@ -165,11 +165,11 @@ The canvas `lineWidth` value used when drawing sub-feature join lines.
 #### invert (default `false`)
 > Features are always drawn from the top, down (i.e. bumping moves a feature downward).
 > If `invert` is `true`, a css class is applied to the track's images which does `transform: scaleY(-1)`, i.e. flipping the image on the y-axis.
-> This is useful for [graph tracks](/docs/tracks/library#graph), where y-axis 0 should be below positive numbers.
+> This is useful for [graph tracks](./Track-library#graph), where y-axis 0 should be below positive numbers.
 > However, as the transform is done in css, any words in the image will appear upside-down, so bespoke measures must be taken in the track's code to ensure it looks ok.
 
 #### threshold (default `Infinity`)
-> The integer size of region above which the track's features are not drawn. Synonymous with `[numerical key]: false` ([see here](/docs/tracks.md#multiple-models-and-views)), such that
+> The integer size of region above which the track's features are not drawn. Synonymous with `[numerical key]: false` ([see here](./Tracks#multiple-models-and-views)), such that
 > ```
 > Genoverse.Track.extend({ threshold: 100000 })
 > ```
@@ -200,7 +200,7 @@ The canvas `lineWidth` value used when drawing sub-feature join lines.
 >   }
 > }
 > ```
-> See [`track.setConfig`](/docs/tracks/api.md#tracksetconfigconfig) for details of how to change between different settings.
+> See [`track.setConfig`](./API#tracksetconfigconfig) for details of how to change between different settings.
 
 #### defaultConfig (default `undefined`)
 > An object defining which `configSettings` are used on track initialization, in the form:
@@ -210,7 +210,7 @@ The canvas `lineWidth` value used when drawing sub-feature join lines.
 > __Required__ when `configSettings` is provided.
 
 #### controls (default `undefined`)
-> An array providing users with the ability to change the track's configuration, providing the [trackControls plugin](/docs/plugins.md#trackcontrols) is enabled.
+> An array providing users with the ability to change the track's configuration, providing the [trackControls plugin](./Plugins#trackcontrols) is enabled.
 > The elements of the array can be:
 >
 > - a HTML string including a `"data-control"` attribute that can be made into a [jQuery](http://api.jquery.com/jQuery/#jQuery2) object
@@ -231,4 +231,4 @@ The canvas `lineWidth` value used when drawing sub-feature join lines.
 > In each case, the data-control attribute will be used as keys in the `configSettings` property (above), and the values of the control's option DOM elements will be used as keys within that. Alternatively, for non-select controls, a click handler could be added directly to the control, to perform modifications to the track.
 >
 
-[See here](/docs/tracks.md#allowing-a-user-to-change-a-tracks-configuration) for more information about track configurations.
+[See here](./Tracks#allowing-a-user-to-change-a-tracks-configuration) for more information about track configurations.
