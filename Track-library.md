@@ -112,10 +112,10 @@ An abstract class, extended to show data as either a bar (`Graph.Bar`) or line (
 > A number between 0 and 1, determining the alpha value (opacity) used to draw the bars/lines for the dataset. If not set, the alpha value will be `1` (full opaque).
 
 ##### dataset[].fill
-> For `Graph.Line` tracks only. Overwrites [`track.fill`](#fill) for the dataset.
+> For `Graph.Line` tracks only. Overwrites [`track.fill`](#fill-default-false) for the dataset.
 
 ##### dataset[].lineWidth
-> For `Graph.Line` tracks only. Overwrites [`track.lineWidth`](#lineWidth) for the dataset.
+> For `Graph.Line` tracks only. Overwrites [`track.lineWidth`](#linewidth-default-1) for the dataset.
 
 #### resizable (default `true`)
 #### rescaleableY (default 'auto')
