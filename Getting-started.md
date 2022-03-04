@@ -10,7 +10,7 @@ Genoverse works using a system of [**tracks**](./Tracks) - essentially horizonta
 
 Tracks can have multiple models and views, which allows for switching between displays at different zoom levels. An example of this would be a track where you show genes when looking at a large region of a chromosome, and then switch to showing transcripts as the user zooms in.
 
-In addition to this, Genoverse has a set of [plugins](docs/plugins.md), which allow additional functionality beyond the core genome browser. These include a control panel for adding and removing tracks, and interacting with the browser more easily, a way to add controls to each individual track, and a way to enable drag and drop of local data files onto the genome browser.
+In addition to this, Genoverse has a set of [plugins](./Plugins), which allow additional functionality beyond the core genome browser. These include a control panel for adding and removing tracks, and interacting with the browser more easily, a way to add controls to each individual track, and a way to enable drag and drop of local data files onto the genome browser.
 
 ## Installation
 
@@ -186,4 +186,4 @@ new Genoverse({
 });
 ```
 
-See [index.html](/index.html) for example configuration, or the [documentation](docs/configuration.md) for more details about configuration properties.
+See [index.html](https://github.com/wtsi-web/Genoverse/blob/master/index.html) for example configuration, or the rest of this wiki for more details.
