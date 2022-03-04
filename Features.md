@@ -46,7 +46,7 @@ A feature is represented by a JavaScript object with the following properties:
 
 #### labelColor
 > An HTML color code to be used when drawing the feature's label. 
-> Defaults to the first truthy value of [`track.fontColor`](./Track-configuration#fontColor-default-undefined), [`feature.color`](#color), or `[`track.color`](./Track-configuration#color-default-000000).
+> Defaults to the first truthy value of [`track.fontColor`](./Track-configuration#fontColor-default-undefined), [`feature.color`](#color), or [`track.color`](./Track-configuration#color-default-000000).
 
 ## Positioning a feature within the track
 
