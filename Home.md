@@ -89,7 +89,7 @@ const Genoverse = await import('genoverse').then(module => module.default);
 
 ### Using `Genoverse.configure()`
 
-The Genoverse class provides a `configure` function which allows you to change what code will be imported. This function is run automatically when an instance of Genoverse is constructed, but can also be called manually - only the first execution will have any affect.
+The Genoverse class provides a `configure` function which allows you to change what code will be imported. This function is run automatically when an instance of Genoverse is constructed, but can also be called manually - only the first execution will have any effect.
 
 The default arguments are as follows:
 ```js
