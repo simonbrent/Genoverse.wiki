@@ -37,14 +37,14 @@ The following are methods that can be called on an instance of `Genoverse` or `G
 >
 > Argument | Type | Description
 > --- | --- | ---
-> tracks | Array | An array of highlighted regions to be added. See [configuration](configuration.md#highlights-default-) for the structure of highlights.
+> tracks | Array | An array of highlighted regions to be added. See [configuration](./Genoverse-configuration#highlights-default-) for the structure of highlights.
 
 #### genoverse.addHighlight(highlight)
 > Add a single highlighted regions to the genome browser
 >
 > Argument | Type | Description
 > --- | --- | ---
-> highlight | Object | A highlighted region to be added. See [configuration](configuration.md#highlights-default-) for the structure of highlights.
+> highlight | Object | A highlighted region to be added. See [configuration](./Genoverse-configuration#highlights-default-) for the structure of highlights.
 
 #### genoverse.moveTo(chr, start, end [, update] [, keepLength])
 > Moves the viewpoint to the region between `start` and `end`
