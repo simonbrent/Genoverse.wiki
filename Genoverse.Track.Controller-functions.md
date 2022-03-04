@@ -35,7 +35,7 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > --- | --- | ---
 > x | Float | The x coordinate in pixels from the start of the chromosome. This is calculated as (x coordinate of the click event - left offset of the container DOM element + (current browser region start value * current browser scale)) where scale = (browser pixel width / browser region size)
 > y | Integer | The y coordinate in pixels from the top of the container DOM element
-> target | [jQuery selector](http://api.jquery.com/category/selectors/) or `undefined` | The element being clicked on. Needed to distinguish between a click on an image containing features and an image containing labels when [`labels = "separate"`](/docs/tracks/configuration.md#labels-default-true)
+> target | [jQuery selector](http://api.jquery.com/category/selectors/) or `undefined` | The element being clicked on. Needed to distinguish between a click on an image containing features and an image containing labels when [`labels = "separate"`](./Track-configuration#labels-default-true)
 
 ## Track messages
 
@@ -64,13 +64,13 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 ## Track height changes
 
 #### controller.checkHeight()
-> Determines whether the track needs to be resized, either because the browser region size exceeds the track's [`threshold`](/docs/tracks/configuration.md#threshold-default-infinity), or because the track is [`autoHeight`](/docs/tracks/configuration.md#autoheight-default-undefined) and the features in view take up a different amount of vertical space to the current height of the track's image.
+> Determines whether the track needs to be resized, either because the browser region size exceeds the track's [`threshold`](./Track-configuration#threshold-default-infinity), or because the track is [`autoHeight`](./Track-configuration#autoheight-default-undefined) and the features in view take up a different amount of vertical space to the current height of the track's image.
 
 #### controller.visibleFeatureHeight()
-> Returns the height required to display all of the features of the track in the current browser region. If there are no features in this region, returns 0 if [`track.hideEmpty`](/docs/tracks/configuration.md#hideempty-default-undefined) is `true`, or the height required to display the track's [`name`](/docs/tracks/configuration.md#name-default-undefined) if not.
+> Returns the height required to display all of the features of the track in the current browser region. If there are no features in this region, returns 0 if [`track.hideEmpty`](./Track-configuration#hideempty-default-undefined) is `true`, or the height required to display the track's [`name`](./Track-configuration#name-default-undefined) if not.
 
 #### controller.autoResize()
-> If the track is [`autoHeight`](/docs/tracks/configuration.md#autoheight-default-undefined), calls [`controller.resize`](#controllerresizeheight--forceshow-saveconfig-), otherwise calls [`controller.toggleExpander`](#controllertoggleexpander)
+> If the track is [`autoHeight`](./Track-configuration#autoheight-default-undefined), calls [`controller.resize`](#controllerresizeheight--forceshow-saveconfig-), otherwise calls [`controller.toggleExpander`](#controllertoggleexpander)
 
 #### controller.resize(height [, forceShow, saveConfig ])
 > Changes the height of the track's DOM elements
@@ -78,8 +78,8 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > Argument | Type | Description
 > --- | --- | ---
 > height | Integer | The new height for the track's DOM elements
-> forceShow | Boolean or `undefined` | If `true`, `height` will be used even if the track would normally be hidden (see [`track.setHeight`](/docs/functions/track.md#tracksetheightheight--forceshow-))
-> saveConfig | Boolean or `undefined` | If not `false`, [`genoverse.saveConfig`](/docs/functions/genoverse.md#genoversesaveconfig) is called after height has been changed, to retain this height on page refresh
+> forceShow | Boolean or `undefined` | If `true`, `height` will be used even if the track would normally be hidden (see [`track.setHeight`](./Genoverse.Track-functions#tracksetheightheight--forceshow-))
+> saveConfig | Boolean or `undefined` | If not `false`, [`genoverse.saveConfig`](./Genoverse-functions#genoversesaveconfig) is called after height has been changed, to retain this height on page refresh
 
 #### controller.resize(height [, top, saveConfig ])
 > Changes the height of the track's DOM elements
@@ -87,8 +87,8 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > Argument | Type | Description
 > --- | --- | ---
 > height | Integer | The new height for the track's DOM elements
-> top | Integer or `undefined` | The top offset in pixels for the track's labels image, in the case that [`labels = "separate"`](/docs/tracks/configuration.md#labels-default-true)
-> saveConfig | Boolean or `undefined` | If not `false`, [`genoverse.saveConfig`](/docs/functions/genoverse.md#genoversesaveconfig) is called after height has been changed, to retain this height on page refresh
+> top | Integer or `undefined` | The top offset in pixels for the track's labels image, in the case that [`labels = "separate"`](./Track-configuration#labels-default-true)
+> saveConfig | Boolean or `undefined` | If not `false`, [`genoverse.saveConfig`](./Genoverse-functions#genoversesaveconfig) is called after height has been changed, to retain this height on page refresh
 
 #### controller.toggleExpander()
 > Shows or hides the expander - a DOM element at the bottom of the track's image which allows users to expand the image's height by clicking in on - of resizable tracks depending on whether any features in the current browser region are being hidden by the image's current height.
@@ -96,7 +96,7 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 ## Creating images
 
 #### controller.makeImage(params)
-> Creates an image DOM element and adds it to the track. Calls [`model.getData`](/docs/functions/model.md#modelgetdatachr-start-end--done-) to get features to be drawn on the new image, and then [`controller.render`](#controllerrenderfeatures-img) to draw them on the image.
+> Creates an image DOM element and adds it to the track. Calls [`model.getData`](./Genoverse.Track.Model-functions#modelgetdatachr-start-end--done-) to get features to be drawn on the new image, and then [`controller.render`](#controllerrenderfeatures-img) to draw them on the image.
 >
 > Returns a [jQuery deferred object](http://api.jquery.com/category/deferred-object/) which is resolved once the data for the image has been retrieved.
 >
@@ -110,7 +110,7 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > Returns a [jQuery deferred object](http://api.jquery.com/category/deferred-object/) which is resolved once the deferred objects from each call to [`controller.makeImage`](#controllermakeimageparams) have been resolved, i.e. once all the images have been drawn.
 
 #### controller.render(features, img)
-> Creates a canvas DOM element and calls [`view.draw`](/docs/functions/view.md#viewdrawfeatures-featurecontext-labelcontext-scale) to draw features on it. Once this is done, the `src` attribute of the image DOM element is set to the [canvas' data url](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL). The canvas element is never added to the DOM.
+> Creates a canvas DOM element and calls [`view.draw`](./Genoverse.Track.View-functions#viewdrawfeatures-featurecontext-labelcontext-scale) to draw features on it. Once this is done, the `src` attribute of the image DOM element is set to the [canvas' data url](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL). The canvas element is never added to the DOM.
 >
 > Argument | Type | Description
 > --- | --- | ---
@@ -129,7 +129,7 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 ## Popup menus
 
 #### controller.populateMenu(feature)
-> Returns an object for use in [`genoverse.makeFeatureMenu`](/docs/functions/genoverse.md#genoversemakefeaturemenufeatures--event-track-), defining the contents of the feature's popup menu.
+> Returns an object for use in [`genoverse.makeFeatureMenu`](./Genoverse-functions#genoversemakefeaturemenufeatures--event-track-), defining the contents of the feature's popup menu.
 >
 > For example, consider a variation feature where the popup needs to contain information about the location and alleles. `populateMenu` could return an object as follows:
 >
@@ -160,7 +160,7 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > }
 >```
 >
-> Finally, instead of a plain object, `populateMenu` can return a [jQuery deferred object](http://api.jquery.com/category/deferred-object/). This allows an AJAX request to be used to get further information for the popup which isn't included in the feature. This can be used to speed up requests made by [`model.getData`](/docs/functions/model.md#modelgetdatachr-start-end--done-), as only the essential positional properties of a feature are needed to draw it, and extra details can be obtained later. This deferred object must be resolved with a plain object argument, as detailed above, for example:
+> Finally, instead of a plain object, `populateMenu` can return a [jQuery deferred object](http://api.jquery.com/category/deferred-object/). This allows an AJAX request to be used to get further information for the popup which isn't included in the feature. This can be used to speed up requests made by [`model.getData`](./Genoverse.Track.Model-functions#modelgetdatachr-start-end--done-), as only the essential positional properties of a feature are needed to draw it, and extra details can be obtained later. This deferred object must be resolved with a plain object argument, as detailed above, for example:
 >
 >```js
 > populateMenu: function (feature) {
@@ -185,7 +185,7 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 ## Misc
 
 #### controller.setScale()
-> Calls [`track.setMVC`](/docs/functions/track.md#tracksetmvc) to update the track's `model` and `view` properties
+> Calls [`track.setMVC`](./Genoverse.Track-functions#tracksetmvc) to update the track's `model` and `view` properties
 
 #### controller.move(delta)
 > Pans the track's images left or right, making a new image if the left- or right-most image no longer entirely covers the browser region
@@ -195,4 +195,4 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > delta | Integer | The number of pixels to move the track's images by (> 1 for left to right, < 1 for right to left)
 
 #### controller.reset()
-> Called by [`track.reset`](/docs/api.md#trackreset) to remove the images that have been drawn by the track so far, and then creates new images for the current location in the genome browser
+> Called by [`track.reset`](./API#trackreset) to remove the images that have been drawn by the track so far, and then creates new images for the current location in the genome browser
