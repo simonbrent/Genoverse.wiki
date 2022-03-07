@@ -5,6 +5,9 @@ The following are properties for `Genoverse.Track` and its MVC components. These
 #### name (default `undefined`)
 > The name of the track, which appears in its label on the left of the genome browser
 
+#### id (default `undefined`)
+> The identifier of the track, used to determine which track to apply saved configuration to if Genoverse is [`saveable`](./Genoverse-configuration#saveable-default-false).
+
 #### category (default `undefined`)
 > The category of the track, which enables grouping in the [control panel](./Plugins#controlpanel) plugin's tracks menu
 
@@ -235,3 +238,17 @@ The canvas `lineWidth` value used when drawing sub-feature join lines.
 >
 
 [See here](./Tracks#allowing-a-user-to-change-a-tracks-configuration) for more information about track configurations.
+
+## Debugging 
+
+#### debug (default `undefined`)
+> If `true`, all calls to track functions (including those to controller, model, or view) will be logged to the console by name. The log output will include the track's [`id`](#id-default-undefined) if it exists, or the track's [`name`](#name-default-undefined) if not. If neither of these exist, the log output will contain "Track", e.g.
+> ```js
+> console.log('genes.setMVC')                                // a track with the id of "genes"
+> console.log('Regulatory Features.Controller.populateMenu') // a track with no id and the name of "Regulatory Features"
+> console.log('Track.Model.parseData')                       // a track with no id or name
+> ```
+>
+> If `'time'`, all calls to track functions will have their execution time logged to the console according to the rules above, i.e. `console.time('time: Track.View.draw')`.
+>
+> If an object whose keys are track function names and whose values are truthy, calls to those functions will have their execution time logged to the console according to the rules above, e.g. `{ populateMenu: true, parseData: true }` will only log for `Track.Controller.populateMenu` and `Track.Model.parseData`.
