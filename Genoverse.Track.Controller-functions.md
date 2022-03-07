@@ -160,19 +160,19 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > }
 >```
 >
-> `populateMenu` can also return an array of objects in the form detailed above, e.g.
->
->```js
-> [
->   { title: 'A variant', Location: '1:100-101' },
->   { title: 'Population genetics', ... some data ...  },
-> ]
->```
->
+> `populateMenu` can also return an array of objects in the form detailed above.
 > Each item in the array results in a different table element, with some margin in between. 
 > When an array is returned, the `title` attribute of the first item in the array is used in the popup's title element. 
 > The `title` attribute for subsequent items in the array (if present) will each appear as bold heading above their tables.
 >
+> In addition to the attributes returned by `populateMenu`, the popup will contain "Focus here" and "Highlight this feature" links, which will perform their functionality based on the `chr`, `start`, and `end` values of the feature. In the case that any of these attributes exist the the value returned by `populateMenu`, these will be used **instead** of the feature's values. If `populateMenu` returns an array, these links will be shown between the header and the table for each item in the array. If this is undesirable, set either/both of `start` and `end` to `false` for that item in the array, for example:
+>
+>```js
+> [
+>   { title: 'A variant', Location: '1:100-101' },
+>   { title: 'Population genetics', start: false, ... some data ...  },
+> ]
+>```
 > Finally, instead of an object or array of objects, `populateMenu` can return a [jQuery deferred object](http://api.jquery.com/category/deferred-object/). This allows an AJAX request to be used to get further information for the popup which isn't included in the feature. This can be used to speed up requests made by [`model.getData`](./Genoverse.Track.Model-functions#modelgetdatachr-start-end--done-), as only the essential positional properties of a feature are needed to draw it, and extra details can be obtained later. This deferred object must be resolved with a plain object argument, as detailed above, for example:
 >
 >```js
@@ -194,6 +194,16 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > Argument | Type | Description
 > --- | --- | ---
 > feature | Object | The feature to create the popup for
+
+#### controller.insertPropertiesIntoMenu()
+> Calls [`genoverse.insertPropertiesIntoMenu`](./Genoverse-functions#insertpropertiesintomenu) to turn the value returned by [`populateMenu`](#controllerpopulatemenufeature) into DOM elements for a popup menu.
+>
+> Argument | Type | Description
+> --- | --- | ---
+> menuProperties | Object or Array of Objects | The properties of the feature to create the popup for
+> feature | Object | The feature to create the popup for
+> menuEl | [jQuery selector](http://api.jquery.com/category/selectors/) | The element containing the popup menu
+> contentEl | [jQuery selector](http://api.jquery.com/category/selectors/) | The element containing the popup menu's content: titles, focus and hightlight links, and tables (see [`populateMenu`](#controllerpopulatemenufeature))
 
 ## Misc
 
