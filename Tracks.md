@@ -2,7 +2,7 @@ Genoverse's tracks are responsible for obtaining data from a source (a URL, file
 
 Tracks are defined in the `Genoverse.Track` namespace. Each track has its own data set, stored in a [`Genoverse.Track.Model`](./Genoverse.Track.Model-functions), a method for displaying that data, stored in a [`Genoverse.Track.View`](./Genoverse.Track.View-functions), and a [`Genoverse.Track.Controller`](./Genoverse.Track.Controller-functions) to manage the creation of DOM elements, and user interactions with them.
 
-Tracks and their MVC components are object-oriented, created using Dean Edward's [Base.js](http://dean.edwards.name/weblog/2006/03/base/) library. This library provides the `extend` function for inheritance, and the ability to call `this.base()` inside any inherited function in order to access it parent's method of the same name, for example:
+Tracks and their MVC components are object-oriented, created using Dean Edward's [Base.js](http://dean.edwards.name/weblog/2006/03/base/) library (as is the `Genoverse` instance itself). This library provides the `extend` function for inheritance, and the ability to call `this.base()` inside any inherited function in order to access it parent's method of the same name, for example:
 
 ```js
 // Adapted from the example on http://dean.edwards.name/weblog/2006/03/base/
