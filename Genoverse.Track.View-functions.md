@@ -1,4 +1,4 @@
-The following are functions that exist in the `Genoverse.Track.View` object. Any of these can have before/after hooks added to them unless otherwise specified, or be overwritten by supplying them as properties in configuration.
+The following are functions that exist in the `Genoverse.Track.View` object. Any of these can have [before/after hooks](./Hooks) added to them unless otherwise specified, or be overwritten by supplying them as properties in configuration.
 
 #### view.setDefaults()
 > Sets initial properties of the instance. Does not have before/after hooks.
