@@ -195,8 +195,8 @@ The following are functions that exist in the `Genoverse.Track.Controller` objec
 > --- | --- | ---
 > feature | Object | The feature to create the popup for
 
-#### controller.insertPropertiesIntoMenu()
-> Calls [`genoverse.insertPropertiesIntoMenu`](./Genoverse-functions#insertpropertiesintomenu) to turn the value returned by [`populateMenu`](#controllerpopulatemenufeature) into DOM elements for a popup menu.
+#### controller.insertPropertiesIntoMenu(menuProperties, feature, menuEl, contentEl)
+> Calls [`genoverse.insertPropertiesIntoMenu`](./Genoverse-functions#genoverseinsertpropertiesintomenumenuproperties-feature-menuel-contentel) to turn the value returned by [`populateMenu`](#controllerpopulatemenufeature) into DOM elements for a popup menu.
 >
 > Argument | Type | Description
 > --- | --- | ---
