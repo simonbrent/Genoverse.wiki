@@ -1,4 +1,4 @@
-The following are functions that exist in the `Genoverse.Track.Model` object. Any of these can have before/after hooks added to them unless otherwise specified, or be overwritten by supplying them as properties in configuration.
+The following are functions that exist in the `Genoverse.Track.Model` object. Any of these can have [before/after hooks](./Hooks) added to them unless otherwise specified, or be overwritten by supplying them as properties in configuration.
 
 #### model.setDefaults()
 > Sets initial properties of the instance. Does not have before/after hooks.
