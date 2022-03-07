@@ -244,9 +244,14 @@ The canvas `lineWidth` value used when drawing sub-feature join lines.
 #### debug (default `undefined`)
 > If `true`, all calls to track functions (including those to controller, model, or view) will be logged to the console by name. The log output will include the track's [`id`](#id-default-undefined) if it exists, or the track's [`name`](#name-default-undefined) if not. If neither of these exist, the log output will contain "Track", e.g.
 > ```js
-> console.log('genes.setMVC')                                // a track with the id of "genes"
-> console.log('Regulatory Features.Controller.populateMenu') // a track with no id and the name of "Regulatory Features"
-> console.log('Track.Model.parseData')                       // a track with no id or name
+> // a track with the id of "genes"
+> console.log('genes.setMVC')
+>
+> // a track with no id and the name of "Regulatory Features"
+> console.log('Regulatory Features.Controller.populateMenu')
+>
+> // a track with no id or name
+> console.log('Track.Model.parseData')
 > ```
 >
 > If `'time'`, all calls to track functions will have their execution time logged to the console according to the rules above, i.e. `console.time('time: Track.View.draw')`.
