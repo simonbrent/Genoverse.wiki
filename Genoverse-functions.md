@@ -121,6 +121,18 @@ The following are functions that exist in the `Genoverse` object. Any of these c
 > event | [jQuery event](http://api.jquery.com/category/events/) or undefined | The click event that created the menu, used to position the menu at the mouse pointer
 > track | `Genoverse.Track` instance or undefined | The track which was clicked on
 
+#### genoverse.insertPropertiesIntoMenu(menuProperties, feature, menuEl, contentEl)
+> Called by [`genoverse.makeFeatureMenu`](#genoversemakefeaturemenufeature--event-track-), creates the HTML for a popup menu. This includes one or more `<table>` elements, as well as titles and focus and highlight links where relevant (see [`controller.populateMenu`](./Genoverse.Track.Controller-functions#controllerpopulatemenufeature) for futher details).
+>
+> If the popup menu is for a track's feature, `menuProperties` will be the value returned by [`controller.populateMenu`](./Genoverse.Track.Controller-functions#controllerpopulatemenufeature). If not, it will be the `feature` that [`genoverse.makeFeatureMenu`](#genoversemakefeaturemenufeature--event-track-) was called with.
+>
+> Argument | Type | Description
+> --- | --- | ---
+> menuProperties | Object or Array of Objects | The properties of the feature to create the popup for
+> feature | Object | The feature to create the popup for
+> menuEl | [jQuery selector](http://api.jquery.com/category/selectors/) | The element containing the popup menu
+> contentEl | [jQuery selector](http://api.jquery.com/category/selectors/) | The element containing the popup menu's content
+
 #### genoverse.closeMenus([ track ])
 > See the [api documentation](./API#genoverseclosemenus-track-)
 
