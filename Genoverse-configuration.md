@@ -143,3 +143,10 @@ If `undefined`, a `<div>` element will be appended to `document.body`.
 
 #### hideEmptyTracks (default `true`)
 > Determines whether to hide an automatically resized tracks if it has no features, or to show it empty (can be overridden by `track.hideEmpty`)
+
+## Debugging 
+
+#### debug (default `undefined)
+> If `true`, all calls to Genoverse functions will be logged to the console by name, i.e. `console.log('Genoverse.addTracks')`
+> If `'time'`, all calls to Genoverse functions will have their execution time logged to the console by name, i.e. `console.time('time: Genoverse.addTracks')`
+> If an object whose keys are Genoverse function names and whose values are truthy, calls to those functions will have their execution time logged to the console by name, e.g. `{ addTracks: true, setConfig: true }` will only log for `addTracks` and `setConfig`.
