@@ -60,3 +60,11 @@ Genoverse.extend({
 ```
 
 It is usually preferable, in fact, to overwrite functions and use `this.base()` instead of using `before` and `after` hooks, because of the limitations around accessing `returnValue` discussed above. However, in the case where the function does not return a value, or code to be executed after a function does not depend on that function's return value, hooks are a simpler way of expressing the additional code.
+
+Hooks can also be added to `Genoverse` and its tracks after they have been created, using [`genoverse.on`](./API#genoverseonevents--ontracks--callback), for example:
+```js
+const genoverse = new Genoverse({ ... });
+
+genoverse.on('afterAddTracks', () => { /* some code */ });
+genoverse.on('beforeSetScale', () => { /* some code */ }, 'tracks');
+```
