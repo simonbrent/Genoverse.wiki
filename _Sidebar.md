@@ -12,3 +12,4 @@
   - [Genoverse.Track.Controller functions](./Genoverse.Track.Controller-functions)
   - [Genoverse.Track.Model functions](./Genoverse.Track.Model-functions)
   - [Genoverse.Track.View functions](./Genoverse.Track.View-functions)
+  - [Hooks](./Hooks)
